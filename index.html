@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma surpresa pra você, meu amor ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+#inicio {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    background: pink;
+    cursor: pointer;
+}
+
+#conteudo {
+    display: none;
+    padding: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.fade {
+    opacity: 0;
+    transition: opacity 2s;
+}
+
+.mostrar {
+    opacity: 1;
+}
+
+h1 {
+    font-size: 30px;
+}
+
+p {
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+img {
+    width: 280px;
+    max-width: 85%;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+.coracao {
+    position: absolute;
+    color: red;
+    animation: subir 5s linear infinite;
+    z-index: 1;
+}
+
+@keyframes subir {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+@media(max-width: 600px){
+    h1 { font-size: 24px; }
+    p { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="inicio">
+    <button onclick="iniciarSurpresa()">Clique aqui, meu amor 💌</button>
+</div>
+
+<div id="conteudo">
+    <h1 class="fade" id="titulo">Feliz Aniversário, meu amor ❤️</h1>
+
+    <img src="foto.jpg" alt="Nós dois" class="fade" id="foto">
+
+    <p class="fade" id="msg1">
+        Hoje é o dia de celebrar a pessoa mais incrível da minha vida...
+    </p>
+
+    <p class="fade" id="msg2">
+        Desde que você chegou, tudo ficou mais bonito, mais leve e mais feliz.
+    </p>
+
+    <p class="fade" id="msg3">
+        Você é meu amor, minha paz e minha melhor escolha todos os dias.
+    </p>
+
+    <p class="fade" id="msg4">
+        Eu te amo hoje, amanhã e para sempre ❤️
+    </p>
+</div>
+
+<iframe id="player" width="0" height="0"
+src=""
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<script>
+function iniciarSurpresa() {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("conteudo").style.display = "block";
+
+    document.body.style.background = "linear-gradient(135deg, #ff758c, #ff7eb3)";
+
+    document.getElementById("player").src =
+    "https://www.youtube.com/embed/Fs9n0uLh8d8?autoplay=1&loop=1&playlist=Fs9n0uLh8d8";
+
+    criarCoracoes();
+    mostrarMensagens();
+}
+
+function mostrarMensagens() {
+    const elementos = ["titulo","foto","msg1","msg2","msg3","msg4"];
+
+    elementos.forEach((id, index) => {
+        setTimeout(() => {
+            document.getElementById(id).classList.add("mostrar");
+        }, index * 2500);
+    });
+}
+
+function criarCoracoes() {
+    setInterval(() => {
+        const coracao = document.createElement("div");
+        coracao.classList.add("coracao");
+        coracao.innerHTML = "❤️";
+
+        coracao.style.left = Math.random() * 100 + "vw";
+        coracao.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+        document.body.appendChild(coracao);
+
+        setTimeout(() => {
+            coracao.remove();
+        }, 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
